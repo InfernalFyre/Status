@@ -1,3 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Status Cafe Widget</title>
+</head>
+<body>
+
+<div id="statuscafe"></div>
+
 <script>
 fetch("https://status.cafe/users/sorbet.json")
   .then(res => res.json())
@@ -10,8 +20,10 @@ fetch("https://status.cafe/users/sorbet.json")
       </div>
     `;
   })
-  .catch(error => {
-    document.getElementById("statuscafe").innerText = "Failed to load status 😔";
-    console.error(error);
+  .catch(() => {
+    document.getElementById("statuscafe").innerText = "Failed to load status";
   });
 </script>
+
+</body>
+</html>
