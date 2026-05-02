@@ -1,0 +1,17 @@
+<script>
+fetch("https://status.cafe/users/sorbet.json")
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("statuscafe").innerHTML = `
+      <div>
+        <strong>${data.username}</strong><br>
+        ${data.content}<br>
+        <small>${data.timeAgo}</small>
+      </div>
+    `;
+  })
+  .catch(error => {
+    document.getElementById("statuscafe").innerText = "Failed to load status 😔";
+    console.error(error);
+  });
+</script>
